@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design.pro - Дизайн интерьеров</title>
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <a href="">Design.pro</a>
+            <div>
+                {% if user.is_authenticated %}
+                    {% if user.is_superuser %}
+                        <a href="{% url 'admin_dashboard' %}">Панель Администратора</a>
+                    {% else %}
+                        <a href="{% url 'profile' %}">Личный кабинет</a>
+                        <a href="{% url 'create_application' %}">Создать заявку</a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}">Выход ({{ user.username }})</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label>ФИО:</label>
+        {{ form.full_name }}
+        {% if form.full_name.errors %}
+        <div class="error">{{ form.full_name.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Логин:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+        <div class="error">{{ form.username.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Email:</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+        <div class="error">{{ form.email.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Пароль:</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+        <div class="error">{{ form.password1.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>Повтор пароля:</label>
+        {{ form.confirm_password }}
+        {% if form.confirm_password.errors %}
+        <div class="error">{{ form.confirm_password.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label>
+            {{ form.agree_to_terms }} Согласие на обработку персональных данных
+        </label>
+        {% if form.agree_to_terms.errors %}
+        <div class="error">{{ form.agree_to_terms.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}
